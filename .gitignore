@@ -1,43 +1,7 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.env
-.ipynb_checkpoints/
-
-# Local EEG data and derived arrays
-*.gdf
-*.edf
-*.bdf
-*.fif
-*.dat
-*.mat
-*.npy
-*.npz
-/data/raw/
-/data/processed/
-
-# LaTeX build files
+build/
+.ci-fontcheck/
 *.aux
-*.bbl
-*.bcf
-*.blg
-*.fdb_latexmk
-*.fls
-*.lof
 *.log
-*.lot
 *.out
-*.run.xml
 *.synctex.gz
-*.toc
-*.xdv
-/build/
-/dist/
-
-# OS/editor
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+/article.pdf

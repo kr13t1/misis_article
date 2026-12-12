@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   latex:
@@ -69,3 +69,15 @@ jobs:
           archive: false
           retention-days: 90
           if-no-files-found: error
+
+      - name: Publish PDF to Releases
+        if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="article-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" build/article.pdf --clobber
+          else
+            gh release create "$tag" build/article.pdf --target "$GITHUB_SHA" --title "Article PDF — ${GITHUB_SHA:0:12}" --notes "Compiled article PDF from the corresponding source revision." --latest
+          fi
